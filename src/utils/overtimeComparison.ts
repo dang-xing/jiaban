@@ -18,6 +18,7 @@ export interface ComparisonRow {
 export interface ComparisonSummary {
   total: number
   matched: number
+  unmatched: number
   systemOnly: number
   localOnly: number
   mismatched: number
@@ -196,6 +197,7 @@ export function summarizeComparison(rows: ComparisonRow[]): ComparisonSummary {
   const summary: ComparisonSummary = {
     total: rows.length,
     matched: 0,
+    unmatched: 0,
     systemOnly: 0,
     localOnly: 0,
     mismatched: 0,
@@ -207,8 +209,13 @@ export function summarizeComparison(rows: ComparisonRow[]): ComparisonSummary {
   rows.forEach((row) => {
     summary.systemHours = roundHours(summary.systemHours + row.systemHours)
     summary.localHours = roundHours(summary.localHours + row.localHours)
-    if (row.status === 'MATCHED') summary.matched += 1
-    else if (row.status === 'SYSTEM_ONLY') summary.systemOnly += 1
+    if (row.status === 'MATCHED') {
+      summary.matched += 1
+      return
+    }
+
+    summary.unmatched += 1
+    if (row.status === 'SYSTEM_ONLY') summary.systemOnly += 1
     else if (row.status === 'LOCAL_ONLY') summary.localOnly += 1
     else if (row.status === 'MISMATCHED') summary.mismatched += 1
   })

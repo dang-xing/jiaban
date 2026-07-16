@@ -201,7 +201,7 @@ onMounted(async () => {
           <div><span>系统工时（已通过+审批中）</span><strong>{{ formatHours(summary.systemHours) }}<small>小时</small></strong></div>
         <div><span>本地工时</span><strong>{{ formatHours(summary.localHours) }}<small>小时</small></strong></div>
         <div><span>工时差异</span><strong :class="{ 'is-positive': summary.hoursDiff > 0, 'is-negative': summary.hoursDiff < 0 }">{{ summary.hoursDiff > 0 ? '+' : '' }}{{ formatHours(summary.hoursDiff) }}<small>小时</small></strong></div>
-        <div><span>一致 / 不符</span><strong>{{ summary.matched }}<small>/ {{ summary.mismatched }} 笔</small></strong></div>
+        <div><span>一致 / 不符</span><strong>{{ summary.matched }}<small>/ {{ summary.unmatched }} 笔</small></strong></div>
       </div>
 
       <div class="status-legend">
