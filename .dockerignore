@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+*.md
+docs
+.DS_Store
+.vscode
+.idea
+coverage
+*.log
+.env.local
+.env.*.local

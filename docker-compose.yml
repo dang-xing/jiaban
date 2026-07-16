@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    image: jiabandata:latest
+    container_name: jiabandata
+    ports:
+      - "8080:80"
+    environment:
+      # Docker Desktop 容器内直连 OA HTTPS 会 TLS 握手失败（TCP 通、TLS 被掐）
+      # 改走宿主机上的 host-api-proxy（node docker/host-api-proxy.mjs）
+      OA_UPSTREAM: http://host.docker.internal:19090
+      PROXY_RETRIES: "2"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
