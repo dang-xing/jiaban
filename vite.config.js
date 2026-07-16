@@ -2,7 +2,10 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
+const isGitHubPages = process.env.VITE_DEPLOY_TARGET === 'github-pages'
+
 export default defineConfig({
+  base: isGitHubPages ? '/jiaban/' : '/',
   plugins: [vue()],
   resolve: {
     alias: {
